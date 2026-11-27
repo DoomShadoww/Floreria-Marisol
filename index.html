@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Florería Marisol | Ramos Normales, Personalizados y Arreglos Florales</title>
+  <meta name="description" content="Florería Marisol: flores frescas del día, ramos normales y personalizados a tu gusto. Elige tus flores disponibles y solicita tu cotización por WhatsApp." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Playfair Display & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#e11d48',
+              hover: '#be123c',
+              soft: 'rgba(225, 29, 72, 0.11)',
+              contrast: '#ffffff',
+            },
+            obsidian: {
+              950: '#09070b',
+              900: '#120e16',
+              850: '#1a1420',
+              800: '#271e30',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.11);
+      --accent-glow: rgba(225, 29, 72, 0.28);
+      --wa-canvas: #efeae2;
+      --wa-bubble: #d9fdd3;
+      --wa-text: #111b21;
+      --map-filter: none;
+    }
+
+    html.dark {
+      --wa-canvas: #0b141a;
+      --wa-bubble: #005c4b;
+      --wa-text: #e9edef;
+      --map-filter: invert(90%) hue-rotate(180deg) contrast(95%);
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .btn-brand {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 12px 26px -6px var(--accent-glow);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-brand:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-floral-bg {
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(225, 29, 72, 0.12) 0%, transparent 52%),
+        radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.09) 0%, transparent 48%);
+    }
+
+    .bg-botanical-grid {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(225, 29, 72, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(225, 29, 72, 0.045) 1px, transparent 1px);
+    }
+
+    .wa-preview-canvas {
+      background-color: var(--wa-canvas);
+      transition: background-color 0.3s ease;
+    }
+    .wa-preview-bubble {
+      background-color: var(--wa-bubble);
+      color: var(--wa-text);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .adaptive-map {
+      filter: var(--map-filter);
+      transition: filter 0.3s ease;
+    }
+
+    @keyframes wa-pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .wa-ring-1 { animation: wa-pulse-ring 2.2s infinite cubic-bezier(0.24, 0, 0.38, 1); }
+    .wa-ring-2 { animation: wa-pulse-ring 2.2s infinite 0.75s cubic-bezier(0.24, 0, 0.38, 1); }
+
+    .wa-auto-bubble {
+      opacity: 0;
+      transform: translateX(12px) scale(0.94);
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .wa-auto-bubble.is-visible,
+    .wa-floating-wrapper:hover .wa-auto-bubble:not(.force-hidden) {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .faq-item.open .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="bg-rose-50/35 text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-brand selection:text-white">
+
+  <!-- ========================================================================
+       1. HEADER STICKY + INDICADOR DE HORARIO EN VIVO
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/90 dark:bg-obsidian-900/90 border-b border-rose-100 dark:border-slate-800/80 transition-colors">
+    <!-- Barra Superior de Estado Horario -->
+    <div class="bg-obsidian-950 text-slate-200 border-b border-slate-800/90 px-3 sm:px-6 py-1.5 text-[11px] sm:text-xs">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="header-status-pill" class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 truncate">
+            <span id="header-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+            <span id="header-status-text" class="truncate">Abierto ahora • Cierra a las 20:00</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-5 text-slate-300 shrink-0">
+          <span class="hidden md:inline-flex items-center gap-1.5 text-slate-400">
+            <i class="fa-solid fa-location-dot text-brand"></i>
+            <span id="header-address-text">Aguascalientes, Ags.</span>
+          </span>
+          <a href="tel:+524491583192" class="js-phone-href inline-flex items-center gap-1.5 font-mono font-bold text-white hover:opacity-85 transition">
+            <i class="fa-solid fa-phone text-[10px] text-brand"></i>
+            <span id="header-phone-text">449 158 3192</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegación Principal -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1 lg:flex-initial group">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center text-lg sm:text-xl shrink-0 transition-transform group-hover:scale-105 bg-brand-soft text-brand border border-rose-500/25">
+          <i class="fa-solid fa-seedling"></i>
+        </div>
+        <div class="min-w-0">
+          <span id="nav-business-name" class="block font-editorial font-extrabold text-base sm:text-xl tracking-tight text-slate-900 dark:text-white truncate">
+            Florería Marisol
+          </span>
+          <span class="block text-[11px] sm:text-xs font-semibold text-brand truncate">
+            Flores Frescas • Ramos Normales y Personalizados
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="#flores-disponibles" class="hover:text-brand transition">Flores Disponibles</a>
+        <a href="#estilos" class="hover:text-brand transition">Estilos de Ramos</a>
+        <a href="#cotizador" class="hover:text-brand transition">Cotizar Ramo</a>
+        <a href="#galeria" class="hover:text-brand transition">Galería</a>
+        <a href="#resenas" class="hover:text-brand transition">Reseñas</a>
+        <a href="#ubicacion" class="hover:text-brand transition">Ubicación</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button type="button" id="header-theme-toggle" aria-label="Cambiar modo claro u oscuro"
+                class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-brand transition">
+          <i id="header-theme-icon" class="fa-solid fa-moon text-sm sm:text-base"></i>
+        </button>
+
+        <a href="#cotizador"
+           class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition">
+          <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+          <span class="hidden sm:inline">Cotizar ahora</span>
+        </a>
+
+        <button type="button" id="mobile-menu-toggle" aria-label="Abrir menú"
+                class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200">
+          <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 px-4 py-3 space-y-1 shadow-xl">
+      <a href="#flores-disponibles" class="js-mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-rose-50 dark:hover:bg-obsidian-800">🌸 Flores Disponibles Hoy</a>
+      <a href="#estilos" class="js-mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-rose-50 dark:hover:bg-obsidian-800">💐 Estilos de Ramos</a>
+      <a href="#cotizador" class="js-mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-rose-50 dark:hover:bg-obsidian-800">📲 Cotizador por WhatsApp</a>
+      <a href="#galeria" class="js-mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-rose-50 dark:hover:bg-obsidian-800">📸 Galería de Arreglos</a>
+      <a href="#resenas" class="js-mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-rose-50 dark:hover:bg-obsidian-800">⭐ Reseñas en Google</a>
+      <a href="#ubicacion" class="js-mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-rose-50 dark:hover:bg-obsidian-800">📍 Ubicación y Horarios</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO EDITORIAL BOTÁNICO
+       ======================================================================== -->
+  <section class="relative hero-floral-bg bg-botanical-grid pt-8 pb-12 sm:pt-14 sm:pb-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      
+      <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold border border-rose-500/25 bg-brand-soft text-brand max-w-full">
+          <i class="fa-solid fa-sparkles shrink-0"></i>
+          <span class="truncate">Flores Frescas del Día • Cotización Personalizada</span>
+        </div>
+
+        <h1 class="font-editorial font-extrabold text-3xl sm:text-5xl lg:text-[3.3rem] leading-[1.12] tracking-tight text-slate-900 dark:text-white">
+          Expresa lo que sientes con <span class="text-brand italic">arreglos florales únicos</span> hechos hoy para ti
+        </h1>
+
+        <p class="text-sm sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          Elige directamente las flores que tenemos disponibles hoy en tienda, selecciona si deseas un ramo tradicional o un diseño 100% personalizado y recibe tu cotización al instante por WhatsApp.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <a href="#flores-disponibles" class="btn-brand px-6 py-4 rounded-2xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2.5">
+            <i class="fa-solid fa-seedling text-lg"></i>
+            <span>Ver Flores Disponibles Hoy</span>
+          </a>
+          <a href="#cotizador" class="px-6 py-4 rounded-2xl font-bold text-sm sm:text-base bg-white dark:bg-obsidian-850 hover:bg-rose-50/70 dark:hover:bg-obsidian-800 border border-rose-200 dark:border-slate-700 text-slate-800 dark:text-white inline-flex items-center justify-center gap-2.5 transition shadow-sm">
+            <i class="fa-brands fa-whatsapp text-emerald-500 text-xl"></i>
+            <span>Cotizar Ramo a Medida</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-3">
+          <div class="bg-white/90 dark:bg-obsidian-850/90 backdrop-blur-md border border-rose-100 dark:border-slate-800 rounded-2xl p-2.5 sm:p-4">
+            <p class="font-mono font-extrabold text-base sm:text-2xl text-brand">Hoy</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-semibold mt-0.5">Flor Fresca</p>
+          </div>
+          <div class="bg-white/90 dark:bg-obsidian-850/90 backdrop-blur-md border border-rose-100 dark:border-slate-800 rounded-2xl p-2.5 sm:p-4">
+            <p class="font-mono font-extrabold text-base sm:text-2xl text-slate-900 dark:text-white">A Medida</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-semibold mt-0.5">Normal o Custom</p>
+          </div>
+          <div class="bg-white/90 dark:bg-obsidian-850/90 backdrop-blur-md border border-rose-100 dark:border-slate-800 rounded-2xl p-2.5 sm:p-4">
+            <p class="font-mono font-extrabold text-base sm:text-2xl text-emerald-500">Gratis</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-semibold mt-0.5">Tarjeta Dedicatoria</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="relative rounded-[2rem] p-2.5 sm:p-3.5 bg-white/95 dark:bg-obsidian-850/90 backdrop-blur-xl border border-rose-100 dark:border-slate-800 shadow-2xl">
+          <div class="absolute top-5 left-5 right-5 sm:top-7 sm:left-7 sm:right-7 z-20 flex items-center justify-between gap-2 pointer-events-none">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/75 backdrop-blur-md text-white border border-white/15 text-[11px] sm:text-xs font-bold shadow-lg">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Diseños frescos elaborados al momento</span>
+            </span>
+          </div>
+
+          <div class="relative aspect-[4/3] sm:aspect-[16/11] w-full rounded-[1.4rem] overflow-hidden bg-rose-100 dark:bg-obsidian-900">
+            <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=950&q=80"
+                 onerror="this.onerror=null; this.src=getFloralFallbackUrl('Florería Marisol');"
+                 alt="Arreglos florales Florería Marisol"
+                 class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/20 pointer-events-none"></div>
+          </div>
+
+          <div class="relative sm:absolute sm:bottom-7 sm:left-7 sm:right-7 z-20 mt-2.5 sm:mt-0 bg-white/95 dark:bg-obsidian-900/95 backdrop-blur-xl border border-rose-100 dark:border-slate-700/90 rounded-2xl p-3.5 sm:p-4 shadow-xl flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-lg text-brand shrink-0">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">4.9 ★</span>
+                  <span class="text-amber-400 text-xs hidden sm:inline">★★★★★</span>
+                </div>
+                <p class="text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-slate-300 truncate">
+                  Entregas puntuales y atención personalizada
+                </p>
+              </div>
+            </div>
+            <a href="#cotizador" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-soft text-brand hover:opacity-85 transition">
+              Cotizar hoy
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. CATÁLOGO DE FLORES DISPONIBLES HOY (BUSCADOR + FILTROS + SELECCIÓN)
+       ======================================================================== -->
+  <section id="flores-disponibles" class="py-14 sm:py-20 bg-white dark:bg-obsidian-900 border-t border-b border-rose-100 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Actualizado en Tienda
+          </span>
+          <h2 class="font-editorial font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+            Flores Disponibles Hoy
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+            Busca o filtra las flores disponibles y tócalas para agregarlas a tu ramo. Aparecerán automáticamente en tu cotización por WhatsApp.
+          </p>
+        </div>
+
+        <!-- Buscador en Tiempo Real de Flores -->
+        <div class="w-full lg:w-80 shrink-0">
+          <label for="flower-search-input" class="sr-only">Buscar flor</label>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm pointer-events-none"></i>
+            <input type="text" id="flower-search-input" placeholder="Buscar rosa, girasol, tulipán, color..."
+                   class="w-full bg-slate-50 dark:bg-obsidian-850 border border-rose-200 dark:border-slate-700 rounded-2xl pl-10 pr-9 py-2.5 sm:py-3 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-brand transition shadow-2xs" />
+            <button type="button" id="clear-flower-search-btn" aria-label="Limpiar búsqueda"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200/80 dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 hover:text-brand flex items-center justify-center text-xs font-bold transition">
+              ×
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros por Categoría -->
+      <div id="flower-filter-bar" class="flex flex-wrap gap-2 mb-7">
+        <button type="button" data-filter="all" class="js-flower-filter px-3.5 py-2 rounded-xl text-xs font-bold btn-brand transition">
+          Todas disponibles
+        </button>
+        <button type="button" data-filter="Rosas" class="js-flower-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300 hover:border-brand border border-transparent transition">
+          🌹 Rosas
+        </button>
+        <button type="button" data-filter="Primaverales" class="js-flower-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300 hover:border-brand border border-transparent transition">
+          🌻 Girasoles y Primaverales
+        </button>
+        <button type="button" data-filter="Especiales" class="js-flower-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300 hover:border-brand border border-transparent transition">
+          🌷 Elegantes y Exóticas
+        </button>
+        <button type="button" data-filter="Follajes" class="js-flower-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300 hover:border-brand border border-transparent transition">
+          🌿 Follajes
+        </button>
+      </div>
+
+      <!-- Barra Resumen de Selección de Flores -->
+      <div id="selected-flowers-banner" class="mb-8 p-4 sm:p-5 rounded-2xl bg-rose-50/80 dark:bg-obsidian-850 border border-rose-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">
+              💐 Flores elegidas para tu ramo (<span id="selected-flowers-count" class="text-brand font-mono">0</span>):
+            </span>
+          </div>
+          <div id="selected-flowers-chips" class="flex flex-wrap gap-1.5">
+            <span class="text-xs text-slate-500 dark:text-slate-400 italic">
+              Aún no seleccionas flores — haz clic en las tarjetas de abajo para armar tu combinación.
+            </span>
+          </div>
+        </div>
+        <a href="#cotizador" class="btn-brand px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-center shrink-0 inline-flex items-center justify-center gap-2">
+          <span>Cotizar este ramo</span>
+          <i class="fa-solid fa-arrow-down"></i>
+        </a>
+      </div>
+
+      <!-- Grid Dinámico de Flores Disponibles -->
+      <div id="flowers-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Renderizado por JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. ESTILOS DE RAMOS Y ARREGLOS (SOLO COTIZACIÓN, SIN PRECIOS)
+       ======================================================================== -->
+  <section id="estilos" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+        <span class="inline-block px-3.5 py-1 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-brand-soft text-brand">
+          Diseños Bajo Cotización
+        </span>
+        <h2 class="font-editorial font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+          Ramos Normales y Personalizados a tu Gusto
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+          Trabajamos cada arreglo según tu presupuesto, tamaño deseado y flores de temporada. Elige un estilo base para cotizarlo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <div class="bg-white dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-3xl p-6 flex flex-col justify-between hover:border-brand transition group shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-lg bg-brand-soft text-brand group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-spa"></i>
+              </div>
+              <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-500/10 text-brand">
+                Ramo Normal
+              </span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1.5">Ramo Clásico / Tradicional</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+              Envoltura estética en papel coreano o kraft, moño de listón y combinación fresca de flores elegidas por ti.
+            </p>
+          </div>
+          <button type="button" data-style="Ramo Clásico / Tradicional" data-mode="normal"
+                  class="js-pick-style w-full py-2.5 px-3.5 rounded-xl text-xs font-bold bg-rose-50/70 dark:bg-obsidian-900 border border-rose-200 dark:border-slate-700 group-hover:border-brand flex items-center justify-between transition">
+            <span>Solicitar cotización</span>
+            <i class="fa-solid fa-arrow-right text-brand"></i>
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-3xl p-6 flex flex-col justify-between hover:border-brand transition group shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-lg bg-brand-soft text-brand group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                Gran Impacto
+              </span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1.5">Ramo Buchón / Volumen</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+              Diseño amplio de gran presencia con rosas o flores seleccionadas, acabado de lujo y detalles opcionales.
+            </p>
+          </div>
+          <button type="button" data-style="Ramo Buchón / Volumen" data-mode="normal"
+                  class="js-pick-style w-full py-2.5 px-3.5 rounded-xl text-xs font-bold bg-rose-50/70 dark:bg-obsidian-900 border border-rose-200 dark:border-slate-700 group-hover:border-brand flex items-center justify-between transition">
+            <span>Solicitar cotización</span>
+            <i class="fa-solid fa-arrow-right text-brand"></i>
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-3xl p-6 flex flex-col justify-between hover:border-brand transition group shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-lg bg-brand-soft text-brand group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                100% A Medida
+              </span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1.5">Ramo Personalizado</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+              Combina las flores disponibles que prefieras, elige colores de envoltura o mándanos una foto de referencia por WhatsApp.
+            </p>
+          </div>
+          <button type="button" data-style="Ramo Personalizado a mi Gusto" data-mode="custom"
+                  class="js-pick-style w-full py-2.5 px-3.5 rounded-xl text-xs font-bold bg-rose-50/70 dark:bg-obsidian-900 border border-rose-200 dark:border-slate-700 group-hover:border-brand flex items-center justify-between transition">
+            <span>Personalizar ahora</span>
+            <i class="fa-solid fa-arrow-right text-brand"></i>
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-3xl p-6 flex flex-col justify-between hover:border-brand transition group shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-lg bg-brand-soft text-brand group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-gift"></i>
+              </div>
+              <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300">
+                Eventos & Cajas
+              </span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1.5">Cajas Florales y Especiales</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+              Arreglos en base o caja cilíndrica, centros de mesa y arreglos fúnebres elaborados bajo pedido.
+            </p>
+          </div>
+          <button type="button" data-style="Caja Floral / Arreglo Especial" data-mode="custom"
+                  class="js-pick-style w-full py-2.5 px-3.5 rounded-xl text-xs font-bold bg-rose-50/70 dark:bg-obsidian-900 border border-rose-200 dark:border-slate-700 group-hover:border-brand flex items-center justify-between transition">
+            <span>Solicitar cotización</span>
+            <i class="fa-solid fa-arrow-right text-brand"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. COTIZADOR INTELIGENTE POR WHATSAPP
+       ======================================================================== -->
+  <section id="cotizador" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="bg-white dark:bg-obsidian-900 border border-rose-200/80 dark:border-slate-800 rounded-[2rem] p-5 sm:p-8 lg:p-10 shadow-xl grid lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+        
+        <!-- Columna Formulario de Cotización (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-brand">
+                Cotización Directa Sin Compromiso
+              </span>
+              <h2 class="font-editorial font-extrabold text-xl sm:text-3xl text-slate-900 dark:text-white mt-0.5">
+                Solicita la cotización de tu ramo
+              </h2>
+            </div>
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shrink-0 bg-brand-soft text-brand">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+          </div>
+
+          <!-- Selector Ramo Normal vs Ramo Personalizado -->
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">
+              1. ¿Qué tipo de arreglo deseas cotizar?
+            </label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-order-type="Ramo Normal"
+                      class="js-order-type-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center justify-center gap-2 btn-brand border-transparent">
+                <span>💐 Ramo Normal</span>
+              </button>
+              <button type="button" data-order-type="Ramo Personalizado"
+                      class="js-order-type-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-850 text-slate-700 dark:text-slate-200 transition flex items-center justify-center gap-2">
+                <span>✨ Ramo Personalizado</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Flores seleccionadas desde el catálogo -->
+          <div class="p-3.5 rounded-2xl bg-rose-50/70 dark:bg-obsidian-850 border border-rose-200/80 dark:border-slate-700 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-200">
+                2. Flores seleccionadas del catálogo:
+              </span>
+              <a href="#flores-disponibles" class="text-[11px] font-bold text-brand hover:underline">
+                + Elegir del catálogo
+              </a>
+            </div>
+            <div id="widget-selected-flowers" class="flex flex-wrap gap-1.5">
+              <span class="text-xs text-slate-500 dark:text-slate-400">
+                Ninguna seleccionada aún (puedes elegirlas arriba o describir tu idea abajo).
+              </span>
+            </div>
+          </div>
+
+          <!-- Datos del pedido -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Tu nombre</label>
+              <input type="text" id="w-client-name" placeholder="Ej. Sofía Hernández"
+                     class="w-full bg-slate-50 dark:bg-obsidian-850 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Estilo o tamaño aproximado</label>
+              <select id="w-style-select"
+                      class="w-full bg-slate-50 dark:bg-obsidian-850 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand">
+                <option value="Ramo Clásico / Tradicional">Ramo Clásico / Tradicional</option>
+                <option value="Ramo Mediano de Regalo">Ramo Mediano de Regalo</option>
+                <option value="Ramo Buchón / Volumen">Ramo Buchón / Volumen</option>
+                <option value="Ramo Personalizado a mi Gusto">Ramo Personalizado a mi Gusto</option>
+                <option value="Caja Floral / Arreglo Especial">Caja Floral / Arreglo Especial</option>
+                <option value="Arreglo Fúnebre / Corona">Arreglo Fúnebre / Corona</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Ocasión</label>
+              <select id="w-occasion-select"
+                      class="w-full bg-slate-50 dark:bg-obsidian-850 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand">
+                <option value="Aniversario / Amor ❤️">Aniversario / Amor ❤️</option>
+                <option value="Cumpleaños 🎂">Cumpleaños 🎂</option>
+                <option value="Detalle Sorpresa 🌸">Detalle Sorpresa 🌸</option>
+                <option value="Graduación / Logro 🎓">Graduación / Logro 🎓</option>
+                <option value="Condolencias 🕊️">Condolencias 🕊️</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Entrega</label>
+              <select id="w-delivery-select"
+                      class="w-full bg-slate-50 dark:bg-obsidian-850 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand">
+                <option value="Envío a domicilio">Envío a domicilio</option>
+                <option value="Recoger en Florería Marisol">Recoger en Florería Marisol</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Fecha / Horario deseado</label>
+              <input type="text" id="w-date-input" placeholder="Ej. Hoy a las 5:00 PM / Mañana"
+                     class="w-full bg-slate-50 dark:bg-obsidian-850 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Colonia / Zona (si es envío)</label>
+              <input type="text" id="w-zone-input" placeholder="Ej. Zona Centro / Col. Del Valle"
+                     class="w-full bg-slate-50 dark:bg-obsidian-850 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Detalles adicionales o mensaje para tarjeta gratis</label>
+            <textarea id="w-notes-input" rows="3" placeholder="Ej. Envoltura en tonos pastel, presupuesto aproximado o frase para la tarjeta..."
+                      class="w-full bg-slate-50 dark:bg-obsidian-850 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand"></textarea>
+          </div>
+
+          <div class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-800 dark:text-emerald-300">
+            <i class="fa-solid fa-camera text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+            <span>¿Tienes una foto de referencia de Pinterest o Instagram? Envíanosla directamente en el chat de WhatsApp al abrirse.</span>
+          </div>
+
+          <button type="button" id="widget-send-btn"
+                  class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2.5 text-sm sm:text-base">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Enviar Cotización por WhatsApp</span>
+          </button>
+        </div>
+
+        <!-- Columna Vista Previa WhatsApp en Vivo (5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <div class="rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg">
+            <div class="bg-[#075E54] dark:bg-[#1f2c34] text-white px-4 py-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-emerald-500/20 border border-white/20 flex items-center justify-center text-sm font-bold shrink-0">
+                  <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div class="min-w-0">
+                  <p id="wa-mock-name" class="text-xs sm:text-sm font-bold truncate">Florería Marisol</p>
+                  <p class="text-[10px] text-emerald-200 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> En línea • Cotización rápida
+                  </p>
+                </div>
+              </div>
+              <button type="button" id="copy-wa-preview-btn" title="Copiar texto de cotización"
+                      class="font-mono text-[10px] px-2.5 py-1 rounded bg-black/25 hover:bg-black/40 text-emerald-200 transition shrink-0 flex items-center gap-1">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copiar</span>
+              </button>
+            </div>
+
+            <div class="wa-preview-canvas p-4 sm:p-5 min-h-[260px] flex flex-col justify-between space-y-3">
+              <div class="text-center">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-black/10 dark:bg-white/10 text-[10px] font-mono text-slate-600 dark:text-slate-300">
+                  Así recibirá tu solicitud Florería Marisol
+                </span>
+              </div>
+
+              <div class="self-end max-w-[94%] wa-preview-bubble p-3.5 rounded-2xl rounded-tr-none shadow-sm space-y-2">
+                <p id="wa-live-bubble" class="text-xs sm:text-[13px] leading-relaxed whitespace-pre-line font-medium">
+                  Hola Florería Marisol...
+                </p>
+
+                <div class="flex items-center justify-end gap-1 text-[10px] opacity-70 font-mono">
+                  <span id="wa-mock-time">12:00</span>
+                  <i class="fa-solid fa-check-double text-sky-500"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. GALERÍA DE TRABAJOS REALES
+       ======================================================================== -->
+  <section id="galeria" class="py-14 sm:py-20 bg-white dark:bg-obsidian-900 border-t border-b border-rose-100 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-brand-soft text-brand">
+            <i class="fa-solid fa-images"></i> Inspiración Floral
+          </span>
+          <h2 class="font-editorial font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+            Algunos de Nuestros Diseños
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+            Cada ramo se arma al momento con flor fresca seleccionada. Pide el tuyo tal como te guste.
+          </p>
+        </div>
+        <a href="#cotizador" class="btn-brand px-5 py-3 rounded-xl font-bold text-xs sm:text-sm self-start md:self-auto shrink-0">
+          Cotizar un diseño similar →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="bg-rose-50/30 dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition group flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[16/10] w-full bg-rose-100 dark:bg-obsidian-900 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.onerror=null; this.src=getFloralFallbackUrl('Ramos Buchones');"
+                   alt="Ramos Buchones y Románticos"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold text-white bg-slate-950/75 backdrop-blur-md">
+                Ramos de Lujo
+              </span>
+            </div>
+            <div class="p-5 space-y-1.5">
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Ramos Buchones y Románticos</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Rosas seleccionadas botón por botón con envoltura coreana impermeable y listón satinado.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <a href="#cotizador" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline">
+              <span>Solicitar cotización</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-rose-50/30 dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition group flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[16/10] w-full bg-rose-100 dark:bg-obsidian-900 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.onerror=null; this.src=getFloralFallbackUrl('Ramos Primaverales');"
+                   alt="Combinaciones Primaverales"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold text-white bg-slate-950/75 backdrop-blur-md">
+                Personalizados
+              </span>
+            </div>
+            <div class="p-5 space-y-1.5">
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Combinaciones Primaverales</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Girasoles, gerberas, tulipanes y follaje fresco combinados en la paleta de colores que elijas.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <a href="#cotizador" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline">
+              <span>Solicitar cotización</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-rose-50/30 dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition group flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[16/10] w-full bg-rose-100 dark:bg-obsidian-900 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.onerror=null; this.src=getFloralFallbackUrl('Cajas y Eventos');"
+                   alt="Cajas Florales y Eventos"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold text-white bg-slate-950/75 backdrop-blur-md">
+                Detalles & Eventos
+              </span>
+            </div>
+            <div class="p-5 space-y-1.5">
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Cajas Florales y Eventos</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Arreglos listos para lucir en mesas, cumpleaños, aniversarios y ocasiones especiales.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <a href="#cotizador" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline">
+              <span>Solicitar cotización</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. RESEÑAS Y PREGUNTAS FRECUENTES
+       ======================================================================== -->
+  <section id="resenas" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+      <!-- Reseñas -->
+      <div>
+        <div class="bg-white dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-3xl p-6 sm:p-8 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-sm">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-rose-50 dark:bg-obsidian-900 border border-rose-200 dark:border-slate-700 flex items-center justify-center text-3xl font-extrabold text-brand shrink-0">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono font-extrabold text-3xl text-slate-900 dark:text-white">4.9</span>
+                <span class="text-amber-400 text-lg">★★★★★</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium mt-0.5">
+                Clientes felices que confían en Florería Marisol para sus momentos especiales
+              </p>
+            </div>
+          </div>
+          <a href="#cotizador" class="btn-brand px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-center shrink-0">
+            Cotizar mi arreglo ahora
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-3xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-xs bg-brand-soft text-brand">DR</div>
+                <div>
+                  <p class="font-bold text-sm text-slate-900 dark:text-white">Daniela Ríos</p>
+                  <p class="text-[11px] text-slate-500">Cliente verificada</p>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">✓ Recomendado</span>
+            </div>
+            <div class="text-amber-400 text-xs">★★★★★</div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              "Me encantó que pude elegir exactamente qué flores quería y mandar una foto de referencia por WhatsApp. Quedó hermoso y súper fresco."
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-3xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-xs bg-brand-soft text-brand">AC</div>
+                <div>
+                  <p class="font-bold text-sm text-slate-900 dark:text-white">Alejandro Castañeda</p>
+                  <p class="text-[11px] text-slate-500">Cliente verificado</p>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">✓ Recomendado</span>
+            </div>
+            <div class="text-amber-400 text-xs">★★★★★</div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              "Excelente trato, me mandaron foto del ramo terminado antes de enviarlo y la tarjeta dedicatoria quedó muy bonita."
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-3xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-xs bg-brand-soft text-brand">PS</div>
+                <div>
+                  <p class="font-bold text-sm text-slate-900 dark:text-white">Paola Santoyo</p>
+                  <p class="text-[11px] text-slate-500">Cliente verificada</p>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">✓ Recomendado</span>
+            </div>
+            <div class="text-amber-400 text-xs">★★★★★</div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              "Las flores duran muchísimo porque sí son del día. Siempre encuentro opciones lindas que se ajustan a lo que busco."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preguntas Frecuentes -->
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8 space-y-2">
+          <span class="inline-block px-3.5 py-1 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-brand-soft text-brand">
+            Preguntas Frecuentes
+          </span>
+          <h2 class="font-editorial font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+            Dudas sobre tu pedido
+          </h2>
+        </div>
+
+        <div id="faq-accordion" class="space-y-3">
+          <div class="faq-item open bg-white dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-2xl">
+            <button type="button" class="js-faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+              <span>¿Cómo funciona la cotización de ramos personalizados?</span>
+              <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300 rotate-180 text-brand"></i>
+            </button>
+            <div class="faq-body">
+              <div class="faq-inner px-5">
+                <p class="pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Selecciona arriba las flores disponibles que más te gusten, dinos el tamaño o estilo que tienes en mente y al abrirse WhatsApp puedes mandarnos también una foto de referencia si lo deseas. Te respondemos con opciones ajustadas a tu gusto y presupuesto.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-2xl">
+            <button type="button" class="js-faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+              <span>¿Realizan entregas a domicilio el mismo día?</span>
+              <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300 text-brand"></i>
+            </button>
+            <div class="faq-body">
+              <div class="faq-inner px-5">
+                <p class="pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Sí, realizamos entregas a domicilio el mismo día dentro de nuestro horario de atención o puedes pasar a recoger tu arreglo directamente en Florería Marisol.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-2xl">
+            <button type="button" class="js-faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+              <span>¿Incluyen tarjeta con dedicatoria?</span>
+              <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300 text-brand"></i>
+            </button>
+            <div class="faq-body">
+              <div class="faq-inner px-5">
+                <p class="pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Sí, todos nuestros ramos y arreglos incluyen tarjeta dedicatoria personalizada sin costo adicional.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. UBICACIÓN Y HORARIOS EN VIVO
+       ======================================================================== -->
+  <section id="ubicacion" class="py-14 sm:py-20 bg-white dark:bg-obsidian-900 border-t border-rose-100 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 bg-rose-50/40 dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-brand">Ubicación y Horarios</span>
+                <h2 class="font-editorial font-extrabold text-2xl text-slate-900 dark:text-white mt-0.5">Visítanos Hoy</h2>
+              </div>
+              <span id="location-status-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                <span id="location-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span id="location-status-text">Abierto ahora</span>
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 bg-brand-soft text-brand">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-slate-900 dark:text-white">Dirección</p>
+                <p id="location-address" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                  Aguascalientes, Ags.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 bg-brand-soft text-brand">
+                <i class="fa-regular fa-clock"></i>
+              </div>
+              <div class="w-full">
+                <p class="font-bold text-sm text-slate-900 dark:text-white mb-2">Horarios de Atención</p>
+                <div id="weekly-schedule-list" class="space-y-1 text-xs sm:text-sm">
+                  <!-- Renderizado por JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-rose-100 dark:border-slate-800">
+            <a id="maps-route-link" href="https://maps.google.com/?q=Aguascalientes,Ags" target="_blank" rel="noopener"
+               class="btn-brand py-3 px-4 rounded-xl font-bold text-xs text-center inline-flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar
+            </a>
+            <a href="tel:+524491583192"
+               class="js-phone-href py-3 px-4 rounded-xl font-bold text-xs text-center bg-white dark:bg-obsidian-900 border border-rose-200 dark:border-slate-700 text-slate-800 dark:text-white inline-flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-phone text-brand"></i> Llamar
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 min-h-[320px] sm:min-h-[400px] rounded-3xl overflow-hidden border border-rose-100 dark:border-slate-800 bg-slate-200 dark:bg-obsidian-850">
+          <iframe
+            id="google-map-iframe"
+            title="Ubicación Florería Marisol"
+            class="w-full h-full min-h-[320px] sm:min-h-[400px] border-0 adaptive-map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Aguascalientes,Ags&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. FOOTER OFICIAL + BOTÓN ACCESO FLORISTA CENTRADO (SIN TAPARSE CON WA)
+       ======================================================================== -->
+  <footer class="bg-obsidian-950 text-slate-400 border-t border-slate-800 pt-10 pb-24 sm:pb-12 px-4 sm:px-6 text-xs">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-5 text-center">
+      <!-- Izquierda: Marca -->
+      <div class="md:text-left">
+        <p class="font-editorial font-extrabold text-white text-lg">Florería Marisol</p>
+        <p class="mt-0.5" id="footer-business-desc">Flores Frescas • Ramos Normales y Personalizados • Aguascalientes, Ags.</p>
+      </div>
+
+      <!-- Centro: Acceso Florista despejado -->
+      <div class="flex justify-center">
+        <button type="button" id="open-florist-admin-btn"
+                class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 hover:text-white border border-white/15 transition inline-flex items-center gap-2 font-semibold shadow-sm">
+          <i class="fa-solid fa-lock text-[11px] text-brand"></i>
+          <span>Acceso Florista</span>
+        </button>
+      </div>
+
+      <!-- Derecha: Copyright (con margen derecho en desktop para no chocar con el botón flotante de WA) -->
+      <div class="md:text-right md:pr-20">
+        <p class="font-mono">© <span id="footer-year"></span> Florería Marisol</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       BOTÓN FLOTANTE WHATSAPP
+       ======================================================================== -->
+  <div id="floating-wa-wrapper" class="fixed bottom-5 right-5 z-40 wa-floating-wrapper flex items-center gap-3 max-w-[calc(100vw-2.5rem)]">
+    <div id="wa-auto-bubble"
+         class="wa-auto-bubble relative bg-white dark:bg-obsidian-850 text-slate-900 dark:text-white border border-rose-200 dark:border-slate-700 pl-3.5 pr-2 py-2 rounded-2xl shadow-2xl flex items-center gap-2">
+      <a href="#cotizador" class="text-xs font-extrabold whitespace-nowrap hover:text-brand transition">
+        ¿Cotizamos tu ramo hoy? 🌸
+      </a>
+      <button type="button" id="wa-bubble-close-btn" aria-label="Cerrar mensaje"
+              class="w-5 h-5 rounded-full hover:bg-slate-100 dark:hover:bg-obsidian-800 text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center text-xs font-bold transition">
+        ×
+      </button>
+    </div>
+
+    <a href="#" target="_blank" rel="noopener" aria-label="WhatsApp Florería Marisol"
+       class="js-wa-direct relative w-14 h-14 rounded-full flex items-center justify-center text-white text-3xl shadow-2xl transition-transform hover:scale-110 shrink-0"
+       style="background-color: #25D366;">
+      <span class="wa-ring-1 absolute inset-0 rounded-full pointer-events-none" style="background-color: #25D366;"></span>
+      <span class="wa-ring-2 absolute inset-0 rounded-full pointer-events-none" style="background-color: #25D366;"></span>
+      <i class="fa-brands fa-whatsapp relative z-10"></i>
+    </a>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION
+       ======================================================================== -->
+  <div id="toast-notification"
+       class="fixed top-24 right-4 z-[70] transform translate-x-[160%] transition-transform duration-300 bg-slate-900 text-white border border-slate-700 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-bold max-w-[calc(100vw-2rem)]">
+    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-check"></i>
+    </span>
+    <span id="toast-message">Listo</span>
+  </div>
+
+  <!-- ========================================================================
+       MODAL DE ADMINISTRACIÓN PARA LA FLORISTA (AGREGAR, PAUSAR Y EDITAR FLORES)
+       ======================================================================== -->
+  <div id="florist-admin-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 rounded-[2rem] max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      
+      <!-- Header Modal Admin -->
+      <div class="px-5 sm:px-7 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-rose-50/50 dark:bg-obsidian-950">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-brand-soft text-brand flex items-center justify-center">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">Panel de Florista • Florería Marisol</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Administra tus flores disponibles hoy sin mostrar precios</p>
+          </div>
+        </div>
+        <button type="button" id="close-florist-admin-btn"
+                class="w-8 h-8 rounded-xl bg-slate-200/70 dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Pantalla de PIN -->
+      <div id="admin-pin-gate" class="p-6 sm:p-10 text-center max-w-sm mx-auto space-y-4">
+        <div class="w-14 h-14 rounded-2xl mx-auto bg-brand-soft text-brand flex items-center justify-center text-xl">
+          <i class="fa-solid fa-key"></i>
+        </div>
+        <div class="space-y-1">
+          <h4 class="font-extrabold text-lg text-slate-900 dark:text-white">Ingresa tu PIN de acceso</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">PIN inicial: <strong class="font-mono">1234</strong> (puedes cambiarlo adentro)</p>
+        </div>
+        <input type="password" id="admin-pin-input" maxlength="8" placeholder="••••"
+               class="w-full text-center tracking-[0.4em] font-mono font-extrabold text-lg bg-slate-100 dark:bg-obsidian-850 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:border-brand" />
+        <button type="button" id="admin-pin-submit" class="w-full btn-brand py-3 rounded-xl font-bold text-sm">
+          Entrar al Catálogo
+        </button>
+      </div>
+
+      <!-- Contenido del Panel (Una vez desbloqueado) -->
+      <div id="admin-panel-body" class="hidden flex-1 overflow-y-auto thin-scroll p-5 sm:p-7 space-y-6">
+        
+        <!-- Formulario Agregar / Editar Flor -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-obsidian-850 border border-slate-200 dark:border-slate-800 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h4 id="admin-form-title" class="font-extrabold text-sm text-slate-900 dark:text-white">
+              ➕ Agregar nueva flor disponible
+            </h4>
+            <button type="button" id="admin-cancel-edit-btn" class="hidden text-xs font-bold text-slate-500 hover:text-brand">
+              Cancelar edición
+            </button>
+          </div>
+
+          <input type="hidden" id="admin-edit-id" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">Nombre de la flor *</label>
+              <input type="text" id="admin-flower-name" placeholder="Ej. Rosas Rojas Importadas"
+                     class="w-full bg-white dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">Categoría</label>
+              <select id="admin-flower-cat"
+                      class="w-full bg-white dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand">
+                <option value="Rosas">Rosas</option>
+                <option value="Primaverales">Primaverales</option>
+                <option value="Especiales">Especiales</option>
+                <option value="Follajes">Follajes</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Descripción corta (color, estilo o detalle)</label>
+            <input type="text" id="admin-flower-desc" placeholder="Ej. Tallo largo, botón grande y pétalo aterciopelado"
+                   class="w-full bg-white dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-7">
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">Foto (URL o sube desde tu dispositivo)</label>
+              <input type="text" id="admin-flower-img" placeholder="https://... o usa el botón de subir foto"
+                     class="w-full bg-white dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-brand" />
+            </div>
+            <div class="sm:col-span-5 flex gap-2">
+              <label for="admin-flower-file"
+                     class="flex-1 cursor-pointer py-2 px-3 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 hover:border-brand text-xs font-bold text-center transition">
+                <i class="fa-solid fa-camera text-brand mr-1"></i> Subir foto
+              </label>
+              <input type="file" id="admin-flower-file" accept="image/*" class="hidden" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700 dark:text-slate-200">
+              <input type="checkbox" id="admin-flower-active" checked class="w-4 h-4 accent-rose-600 rounded" />
+              <span>Mostrar como Disponible Hoy</span>
+            </label>
+            <button type="button" id="admin-save-flower-btn" class="btn-brand px-5 py-2.5 rounded-xl font-bold text-xs">
+              Guardar Flor en Catálogo
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de Flores Existentes (Pausar / Editar / Eliminar) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">
+              🌸 Flores en tu catálogo (<span id="admin-total-flowers">0</span>)
+            </h4>
+            <span class="text-[11px] text-slate-500">Usa el interruptor para pausar o activar al instante</span>
+          </div>
+          <div id="admin-flowers-list" class="space-y-2.5">
+            <!-- Renderizado por JS -->
+          </div>
+        </div>
+
+        <!-- Configuración Rápida de Contacto y PIN -->
+        <details class="p-4 rounded-2xl bg-slate-50 dark:bg-obsidian-850 border border-slate-200 dark:border-slate-800">
+          <summary class="cursor-pointer font-bold text-xs text-slate-700 dark:text-slate-200">
+            ⚙️ Ajustes de WhatsApp, Horario y Seguridad (PIN)
+          </summary>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">WhatsApp de Florería Marisol (10 dígitos)</label>
+              <input type="tel" id="admin-cfg-phone" class="w-full bg-white dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">Dirección / Zona</label>
+              <input type="text" id="admin-cfg-address" class="w-full bg-white dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">Hora Apertura</label>
+              <input type="time" id="admin-cfg-open" class="w-full bg-white dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">Hora Cierre</label>
+              <input type="time" id="admin-cfg-close" class="w-full bg-white dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">Nuevo PIN de Florista</label>
+              <input type="text" id="admin-cfg-pin" maxlength="8" class="w-full bg-white dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono" />
+            </div>
+            <div class="flex items-end">
+              <button type="button" id="admin-save-settings-btn" class="w-full py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+                Guardar Ajustes
+              </button>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: BUSCADOR, CATÁLOGO EDITABLE, SELECCIÓN Y ENVÍO A WHATSAPP
+       ======================================================================== -->
+  <script>
+    const STORAGE_KEYS = {
+      FLOWERS: "floreria_marisol_flowers_v1",
+      CONFIG: "floreria_marisol_config_v1",
+      THEME: "floreria_marisol_theme_v1"
+    };
+
+    const DEFAULT_FLOWERS = [
+      {
+        id: "fl-1",
+        name: "Rosas Rojas Importadas",
+        category: "Rosas",
+        desc: "Tallo largo, botón grande y pétalo aterciopelado de alta duración.",
+        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+        available: true
+      },
+      {
+        id: "fl-2",
+        name: "Girasoles Frescos",
+        category: "Primaverales",
+        desc: "Radiantes y llenos de energía, ideales para ramos alegres y combinaciones.",
+        img: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80",
+        available: true
+      },
+      {
+        id: "fl-3",
+        name: "Rosas Rosadas / Pastel",
+        category: "Rosas",
+        desc: "Tonos suaves y románticos perfectos para detalles delicados y cumpleaños.",
+        img: "https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=800&q=80",
+        available: true
+      },
+      {
+        id: "fl-4",
+        name: "Tulipanes Holandeses",
+        category: "Especiales",
+        desc: "Elegancia natural en colores surtidos de temporada según existencia del día.",
+        img: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80",
+        available: true
+      },
+      {
+        id: "fl-5",
+        name: "Gerberas de Colores",
+        category: "Primaverales",
+        desc: "Flores vibrantes en tonos coral, amarillo, rosa y blanco para ramos mixtos.",
+        img: "https://images.unsplash.com/photo-1560717789-0ac7c58ac90a?auto=format&fit=crop&w=800&q=80",
+        available: true
+      },
+      {
+        id: "fl-6",
+        name: "Lilis / Azucenas Blancas",
+        category: "Especiales",
+        desc: "Aroma exquisito y apertura amplia que da volumen y distinción al diseño.",
+        img: "https://images.unsplash.com/photo-1501973801540-537f08ccae7b?auto=format&fit=crop&w=800&q=80",
+        available: true
+      },
+      {
+        id: "fl-7",
+        name: "Claveles Finos",
+        category: "Primaverales",
+        desc: "Excelente resistencia y textura esponjosa para acompañar o armar ramos completos.",
+        img: "https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=800&q=80",
+        available: true
+      },
+      {
+        id: "fl-8",
+        name: "Eucalipto y Follaje Fino",
+        category: "Follajes",
+        desc: "Complemento aromático y moderno que realza cualquier combinación floral.",
+        img: "https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?auto=format&fit=crop&w=800&q=80",
+        available: true
+      }
+    ];
+
+    const DEFAULT_CONFIG = {
+      name: "Florería Marisol",
+      phone: "4491583192",
+      address: "Aguascalientes, Ags.",
+      openTime: "09:00",
+      closeTime: "20:00",
+      pin: "1234"
+    };
+
+    const APP = {
+      flowers: [],
+      config: { ...DEFAULT_CONFIG },
+      selectedFlowerIds: new Set(),
+      activeFilter: "all",
+      searchQuery: "",
+      orderType: "Ramo Normal",
+      adminUnlocked: false
+    };
+
+    function getFloralFallbackUrl(label) {
+      const clean = encodeURIComponent(label || "Florería Marisol");
+      return `https://placehold.co/800x600/e11d48/ffffff?text=${clean}`;
+    }
+
+    function normalizeSearchText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function loadPersistedData() {
+      try {
+        const rawFlowers = localStorage.getItem(STORAGE_KEYS.FLOWERS);
+        APP.flowers = rawFlowers ? JSON.parse(rawFlowers) : [...DEFAULT_FLOWERS];
+      } catch (e) {
+        APP.flowers = [...DEFAULT_FLOWERS];
+      }
+
+      try {
+        const rawCfg = localStorage.getItem(STORAGE_KEYS.CONFIG);
+        APP.config = rawCfg ? { ...DEFAULT_CONFIG, ...JSON.parse(rawCfg) } : { ...DEFAULT_CONFIG };
+      } catch (e) {
+        APP.config = { ...DEFAULT_CONFIG };
+      }
+    }
+
+    function saveFlowersToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.FLOWERS, JSON.stringify(APP.flowers));
+      } catch (e) {
+        showToast("Aviso: Espacio lleno en navegador, usa imágenes más ligeras.");
+      }
+    }
+
+    function saveConfigToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(APP.config));
+      } catch (e) {}
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("toast-notification");
+      document.getElementById("toast-message").textContent = text;
+      el.classList.remove("translate-x-[160%]");
+      clearTimeout(window.__marisolToast);
+      window.__marisolToast = setTimeout(() => {
+        el.classList.add("translate-x-[160%]");
+      }, 3600);
+    }
+
+    function copyTextSafe(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        if (label) showToast(label);
+      } catch (e) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => { if (label) showToast(label); });
+        }
+      }
+      document.body.removeChild(ta);
+    }
+
+    /**
+     * RENDERIZADO DEL CATÁLOGO DE FLORES DISPONIBLES (CON BUSCADOR + FILTROS)
+     */
+    function renderFlowersCatalog() {
+      const grid = document.getElementById("flowers-catalog-grid");
+      const query = normalizeSearchText(APP.searchQuery);
+
+      const filtered = APP.flowers.filter(f => {
+        const matchesCat = APP.activeFilter === "all" || f.category === APP.activeFilter;
+        if (!matchesCat) return false;
+        if (!query) return true;
+
+        const haystack = normalizeSearchText(`${f.name} ${f.category} ${f.desc || ""}`);
+        return haystack.includes(query);
+      });
+
+      const sorted = [...filtered].sort((a, b) => Number(b.available) - Number(a.available));
+
+      if (!sorted.length) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 px-4 rounded-3xl bg-rose-50/50 dark:bg-obsidian-850 border border-rose-100 dark:border-slate-800 space-y-2">
+            <p class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200">
+              No encontramos flores con "${APP.searchQuery || APP.activeFilter}"
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Prueba con otro nombre o pídenos directamente en el cotizador si buscamos esa flor para ti.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = sorted.map(flower => {
+        const isSelected = APP.selectedFlowerIds.has(flower.id);
+        const isAvail = Boolean(flower.available);
+
+        return `
+          <div class="rounded-3xl overflow-hidden border transition flex flex-col justify-between ${
+            !isAvail
+              ? 'opacity-65 bg-slate-100/80 dark:bg-obsidian-900 border-slate-200 dark:border-slate-800'
+              : isSelected
+                ? 'bg-rose-50/70 dark:bg-obsidian-850 border-brand ring-2 ring-rose-500/30 shadow-lg'
+                : 'bg-white dark:bg-obsidian-850 border-rose-100 dark:border-slate-800 hover:border-brand shadow-sm'
+          }">
+            <div>
+              <div class="relative aspect-[4/3] w-full bg-rose-100 dark:bg-obsidian-900 overflow-hidden">
+                <img src="${flower.img}" alt="${flower.name}"
+                     onerror="this.onerror=null; this.src=getFloralFallbackUrl('${flower.name.replace(/'/g, '')}');"
+                     class="w-full h-full object-cover ${isAvail ? 'hover:scale-105 transition-transform duration-500' : 'grayscale'}" />
+                
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md ${
+                  isAvail
+                    ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-400/30'
+                    : 'bg-slate-900/85 text-slate-300 border border-white/15'
+                }">
+                  <span class="w-1.5 h-1.5 rounded-full ${isAvail ? 'bg-emerald-400 animate-pulse' : 'bg-slate-400'}"></span>
+                  <span>${isAvail ? 'Disponible hoy' : 'Agotada por hoy'}</span>
+                </span>
+
+                <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-black/65 text-white backdrop-blur-sm">
+                  ${flower.category}
+                </span>
+              </div>
+
+              <div class="p-4 sm:p-5 space-y-1.5">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">${flower.name}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  ${flower.desc || 'Flor fresca seleccionada para tu arreglo.'}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5">
+              ${isAvail ? `
+                <button type="button" data-toggle-flower="${flower.id}"
+                        class="js-toggle-flower w-full py-2.5 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition ${
+                          isSelected
+                            ? 'btn-brand'
+                            : 'bg-rose-50 dark:bg-obsidian-900 hover:bg-rose-100 dark:hover:bg-obsidian-800 text-brand border border-rose-200 dark:border-slate-700'
+                        }">
+                  <i class="fa-solid ${isSelected ? 'fa-circle-check' : 'fa-plus'}"></i>
+                  <span>${isSelected ? 'Seleccionada para cotizar' : 'Agregar a mi ramo'}</span>
+                </button>
+              ` : `
+                <div class="w-full py-2.5 px-3.5 rounded-xl text-xs font-bold text-center bg-slate-200/70 dark:bg-obsidian-800 text-slate-500">
+                  No disponible temporalmente
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".js-toggle-flower").forEach(btn => {
+        btn.addEventListener("click", () => {
+          toggleFlowerSelection(btn.getAttribute("data-toggle-flower"));
+        });
+      });
+
+      syncSelectedFlowersUI();
+    }
+
+    function toggleFlowerSelection(id) {
+      if (APP.selectedFlowerIds.has(id)) {
+        APP.selectedFlowerIds.delete(id);
+      } else {
+        APP.selectedFlowerIds.add(id);
+      }
+      renderFlowersCatalog();
+      refreshWhatsAppPreview();
+    }
+
+    function syncSelectedFlowersUI() {
+      const validIds = new Set(APP.flowers.filter(f => f.available).map(f => f.id));
+      APP.selectedFlowerIds.forEach(id => {
+        if (!validIds.has(id)) APP.selectedFlowerIds.delete(id);
+      });
+
+      const selectedList = APP.flowers.filter(f => APP.selectedFlowerIds.has(f.id));
+      document.getElementById("selected-flowers-count").textContent = selectedList.length;
+
+      const bannerChips = document.getElementById("selected-flowers-chips");
+      const widgetChips = document.getElementById("widget-selected-flowers");
+
+      if (!selectedList.length) {
+        bannerChips.innerHTML = `<span class="text-xs text-slate-500 dark:text-slate-400 italic">Aún no seleccionas flores — haz clic en las tarjetas de abajo para armar tu combinación.</span>`;
+        widgetChips.innerHTML = `<span class="text-xs text-slate-500 dark:text-slate-400">Ninguna seleccionada aún (puedes elegirlas arriba o describir tu idea abajo).</span>`;
+        return;
+      }
+
+      const chipsHtml = selectedList.map(f => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-white dark:bg-obsidian-900 text-brand border border-rose-200 dark:border-slate-700 shadow-2xs">
+          <span>🌸 ${f.name}</span>
+          <button type="button" data-remove-chip="${f.id}" class="js-remove-chip hover:text-slate-900 dark:hover:text-white font-bold ml-0.5">×</button>
+        </span>
+      `).join("");
+
+      bannerChips.innerHTML = chipsHtml;
+      widgetChips.innerHTML = chipsHtml;
+
+      document.querySelectorAll(".js-remove-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          toggleFlowerSelection(btn.getAttribute("data-remove-chip"));
+        });
+      });
+    }
+
+    /**
+     * CONSTRUCCIÓN DEL MENSAJE DE COTIZACIÓN POR WHATSAPP
+     */
+    function buildWhatsAppQuoteMessage() {
+      const client = document.getElementById("w-client-name")?.value.trim() || "un cliente";
+      const style = document.getElementById("w-style-select")?.value || "Ramo Clásico / Tradicional";
+      const occasion = document.getElementById("w-occasion-select")?.value || "Detalle Sorpresa 🌸";
+      const delivery = document.getElementById("w-delivery-select")?.value || "Envío a domicilio";
+      const dateStr = document.getElementById("w-date-input")?.value.trim();
+      const zoneStr = document.getElementById("w-zone-input")?.value.trim();
+      const notesStr = document.getElementById("w-notes-input")?.value.trim();
+
+      const selectedFlowers = APP.flowers.filter(f => APP.selectedFlowerIds.has(f.id));
+
+      let msg = `Hola *${APP.config.name}*, soy *${client}*.\nMe gustaría solicitar una cotización:\n`;
+      msg += `• *Tipo de arreglo:* ${APP.orderType}\n`;
+      msg += `• *Estilo / Tamaño:* ${style}\n`;
+
+      if (selectedFlowers.length > 0) {
+        msg += `• *Flores seleccionadas del catálogo:*\n`;
+        selectedFlowers.forEach(f => {
+          msg += `   - ${f.name}\n`;
+        });
+      } else {
+        msg += `• *Flores:* Sugerencia de la florería según disponibilidad\n`;
+      }
+
+      msg += `• *Ocasión:* ${occasion}\n`;
+      msg += `• *Entrega:* ${delivery}`;
+      if (dateStr) msg += `\n• *Fecha / Horario:* ${dateStr}`;
+      if (zoneStr) msg += `\n• *Zona / Colonia:* ${zoneStr}`;
+      if (notesStr) msg += `\n• *Detalles / Dedicatoria:* ${notesStr}`;
+      msg += `\n\n¿Me podrían cotizar esta opción por favor?`;
+
+      return msg;
+    }
+
+    function refreshWhatsAppPreview() {
+      const bubble = document.getElementById("wa-live-bubble");
+      if (bubble) bubble.textContent = buildWhatsAppQuoteMessage();
+
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("wa-mock-time").textContent = `${hh}:${mm}`;
+    }
+
+    function sendQuoteToWhatsApp() {
+      const msg = buildWhatsAppQuoteMessage();
+      const digits = (APP.config.phone || "4491583192").replace(/\D/g, "").slice(-10);
+      const waUrl = `https://wa.me/52${digits}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank", "noopener");
+    }
+
+    /**
+     * HORARIOS EN VIVO Y DATOS DEL NEGOCIO
+     */
+    function parseMinutes(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return 9 * 60;
+      const [h, m] = hhmm.split(":").map(Number);
+      return (isNaN(h) ? 9 : h) * 60 + (isNaN(m) ? 0 : m);
+    }
+
+    function renderScheduleStatus() {
+      const openM = parseMinutes(APP.config.openTime);
+      const closeM = parseMinutes(APP.config.closeTime);
+      const now = new Date();
+      const nowM = now.getHours() * 60 + now.getMinutes();
+
+      const isOpen = nowM >= openM && nowM < closeM;
+      let label = "";
+      let state = "open";
+
+      if (isOpen) {
+        const minsLeft = closeM - nowM;
+        if (minsLeft <= 45) {
+          state = "closing";
+          label = `Por cerrar • Cierra a las ${APP.config.closeTime} (en ${minsLeft} min)`;
+        } else {
+          state = "open";
+          label = `Abierto ahora • Cierra a las ${APP.config.closeTime}`;
+        }
+      } else {
+        const minsToOpen = (openM - nowM + 1440) % 1440;
+        if (minsToOpen <= 60) {
+          state = "opening";
+          label = `Por abrir • Abre a las ${APP.config.openTime} (en ${minsToOpen} min)`;
+        } else {
+          state = "closed";
+          label = `Cerrado • Envía tu cotización (Abre ${APP.config.openTime})`;
+        }
+      }
+
+      document.getElementById("header-status-text").textContent = label;
+      document.getElementById("location-status-text").textContent = label;
+
+      const pill = document.getElementById("header-status-pill");
+      const dot = document.getElementById("header-status-dot");
+      if (state === "open") {
+        pill.className = "inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 truncate";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0";
+      } else if (state === "closing") {
+        pill.className = "inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full font-mono font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 truncate";
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0";
+      } else if (state === "opening") {
+        pill.className = "inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40 truncate";
+        dot.className = "w-2 h-2 rounded-full bg-sky-400 animate-pulse shrink-0";
+      } else {
+        pill.className = "inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full font-mono font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40 truncate";
+        dot.className = "w-2 h-2 rounded-full bg-rose-500 shrink-0";
+      }
+
+      const days = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+      const todayIdx = (new Date().getDay() + 6) % 7;
+      const rangeStr = `${APP.config.openTime} – ${APP.config.closeTime}`;
+
+      document.getElementById("weekly-schedule-list").innerHTML = days.map((day, idx) => {
+        const isToday = idx === todayIdx;
+        const hrs = idx === 6 ? "Pedidos programados" : rangeStr;
+        return `
+          <div class="flex items-center justify-between py-1.5 px-2.5 rounded-xl ${isToday ? 'font-bold bg-white dark:bg-obsidian-900 shadow-2xs' : 'text-slate-600 dark:text-slate-400'}">
+            <span>${day} ${isToday ? '<span class="ml-1 font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Hoy</span>' : ''}</span>
+            <span class="font-mono text-xs ${isToday ? 'text-slate-900 dark:text-white' : ''}">${hrs}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function syncBusinessInfo() {
+      const digits = (APP.config.phone || "4491583192").replace(/\D/g, "").slice(-10);
+      const pretty = digits.length === 10 ? `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}` : APP.config.phone;
+
+      document.getElementById("header-phone-text").textContent = pretty;
+      document.getElementById("header-address-text").textContent = APP.config.address;
+      document.getElementById("location-address").textContent = APP.config.address;
+      document.getElementById("footer-business-desc").textContent = `Flores Frescas • Ramos Normales y Personalizados • ${APP.config.address}`;
+
+      document.querySelectorAll(".js-phone-href").forEach(a => a.href = `tel:+52${digits}`);
+      const quickWa = `https://wa.me/52${digits}?text=${encodeURIComponent("Hola Florería Marisol, me gustaría cotizar un arreglo floral.")}`;
+      document.querySelectorAll(".js-wa-direct").forEach(a => a.href = quickWa);
+
+      const mapQuery = encodeURIComponent(`Florería Marisol ${APP.config.address}`);
+      document.getElementById("maps-route-link").href = `https://maps.google.com/?q=${mapQuery}`;
+      document.getElementById("google-map-iframe").src = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+
+      renderScheduleStatus();
+      refreshWhatsAppPreview();
+    }
+
+    /**
+     * PANEL DE FLORISTA (AGREGAR, PAUSAR, EDITAR FLORES)
+     */
+    function compressImageFileToDataUrl(file, maxWidth = 540, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function resetAdminFlowerForm() {
+      document.getElementById("admin-edit-id").value = "";
+      document.getElementById("admin-form-title").textContent = "➕ Agregar nueva flor disponible";
+      document.getElementById("admin-cancel-edit-btn").classList.add("hidden");
+      document.getElementById("admin-flower-name").value = "";
+      document.getElementById("admin-flower-cat").value = "Rosas";
+      document.getElementById("admin-flower-desc").value = "";
+      document.getElementById("admin-flower-img").value = "";
+      document.getElementById("admin-flower-file").value = "";
+      document.getElementById("admin-flower-active").checked = true;
+    }
+
+    function renderAdminFlowersList() {
+      document.getElementById("admin-total-flowers").textContent = APP.flowers.length;
+      const list = document.getElementById("admin-flowers-list");
+
+      list.innerHTML = APP.flowers.map(f => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-obsidian-850 border border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${f.img}" alt="${f.name}"
+                 onerror="this.onerror=null; this.src=getFloralFallbackUrl('${f.name.replace(/'/g, '')}');"
+                 class="w-12 h-12 rounded-xl object-cover shrink-0 ${f.available ? '' : 'grayscale opacity-60'}" />
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <p class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${f.name}</p>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+                  f.available
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                    : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                }">
+                  ${f.available ? 'Activa' : 'Pausada'}
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 truncate">${f.category} • ${f.desc || 'Sin descripción'}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-admin-toggle="${f.id}" title="${f.available ? 'Pausar flor' : 'Activar flor'}"
+                    class="js-admin-toggle px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${
+                      f.available
+                        ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:bg-amber-500/25'
+                        : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25'
+                    }">
+              ${f.available ? 'Pausar' : 'Activar'}
+            </button>
+            <button type="button" data-admin-edit="${f.id}" title="Editar flor"
+                    class="js-admin-edit w-8 h-8 rounded-lg bg-slate-200/80 dark:bg-obsidian-800 hover:text-brand flex items-center justify-center text-xs transition">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            <button type="button" data-admin-del="${f.id}" title="Eliminar flor"
+                    class="js-admin-del w-8 h-8 rounded-lg bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 flex items-center justify-center text-xs transition">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      list.querySelectorAll(".js-admin-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-admin-toggle");
+          const item = APP.flowers.find(x => x.id === id);
+          if (!item) return;
+          item.available = !item.available;
+          saveFlowersToStorage();
+          renderAdminFlowersList();
+          renderFlowersCatalog();
+          showToast(item.available ? `✅ ${item.name} activada` : `⏸ ${item.name} pausada`);
+        });
+      });
+
+      list.querySelectorAll(".js-admin-edit").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-admin-edit");
+          const item = APP.flowers.find(x => x.id === id);
+          if (!item) return;
+          document.getElementById("admin-edit-id").value = item.id;
+          document.getElementById("admin-form-title").textContent = `✏️ Editando: ${item.name}`;
+          document.getElementById("admin-cancel-edit-btn").classList.remove("hidden");
+          document.getElementById("admin-flower-name").value = item.name;
+          document.getElementById("admin-flower-cat").value = item.category;
+          document.getElementById("admin-flower-desc").value = item.desc || "";
+          document.getElementById("admin-flower-img").value = item.img || "";
+          document.getElementById("admin-flower-active").checked = Boolean(item.available);
+          document.getElementById("admin-panel-body").scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      list.querySelectorAll(".js-admin-del").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-admin-del");
+          APP.flowers = APP.flowers.filter(x => x.id !== id);
+          APP.selectedFlowerIds.delete(id);
+          saveFlowersToStorage();
+          renderAdminFlowersList();
+          renderFlowersCatalog();
+          refreshWhatsAppPreview();
+          showToast("🗑️ Flor eliminada del catálogo");
+        });
+      });
+    }
+
+    /**
+     * INICIALIZACIÓN GENERAL
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+      loadPersistedData();
+
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+        if (savedTheme === "dark") {
+          document.documentElement.classList.add("dark");
+          document.getElementById("header-theme-icon").className = "fa-solid fa-sun text-sm sm:text-base";
+        }
+      } catch (e) {}
+
+      renderFlowersCatalog();
+      syncBusinessInfo();
+      setInterval(renderScheduleStatus, 30000);
+
+      // Toggle Tema Claro/Oscuro
+      document.getElementById("header-theme-toggle").addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        document.getElementById("header-theme-icon").className = isDark
+          ? "fa-solid fa-sun text-sm sm:text-base"
+          : "fa-solid fa-moon text-sm sm:text-base";
+        try { localStorage.setItem(STORAGE_KEYS.THEME, isDark ? "dark" : "light"); } catch (e) {}
+      });
+
+      // Menú Móvil
+      const mobBtn = document.getElementById("mobile-menu-toggle");
+      const mobDrawer = document.getElementById("mobile-menu-drawer");
+      mobBtn.addEventListener("click", () => mobDrawer.classList.toggle("hidden"));
+      document.querySelectorAll(".js-mobile-link").forEach(l => {
+        l.addEventListener("click", () => mobDrawer.classList.add("hidden"));
+      });
+
+      // Buscador en tiempo real del Catálogo de Flores
+      const searchInput = document.getElementById("flower-search-input");
+      const clearSearchBtn = document.getElementById("clear-flower-search-btn");
+
+      searchInput.addEventListener("input", () => {
+        APP.searchQuery = searchInput.value;
+        clearSearchBtn.classList.toggle("hidden", !APP.searchQuery.trim());
+        renderFlowersCatalog();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        APP.searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        searchInput.focus();
+        renderFlowersCatalog();
+      });
+
+      // Filtros de Flores Disponibles
+      document.querySelectorAll(".js-flower-filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          APP.activeFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".js-flower-filter").forEach(b => {
+            b.className = "js-flower-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300 hover:border-brand border border-transparent transition";
+          });
+          btn.className = "js-flower-filter px-3.5 py-2 rounded-xl text-xs font-bold btn-brand transition";
+          renderFlowersCatalog();
+        });
+      });
+
+      // Selección rápida desde tarjetas de Estilos de Ramos
+      document.querySelectorAll(".js-pick-style").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const style = btn.getAttribute("data-style");
+          const mode = btn.getAttribute("data-mode");
+          document.getElementById("w-style-select").value = style;
+          setOrderType(mode === "custom" ? "Ramo Personalizado" : "Ramo Normal");
+          document.getElementById("cotizador").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // Toggle Ramo Normal vs Ramo Personalizado
+      function setOrderType(typeLabel) {
+        APP.orderType = typeLabel;
+        document.querySelectorAll(".js-order-type-btn").forEach(btn => {
+          const active = btn.getAttribute("data-order-type") === typeLabel;
+          btn.className = active
+            ? "js-order-type-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center justify-center gap-2 btn-brand border-transparent"
+            : "js-order-type-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-850 text-slate-700 dark:text-slate-200 transition flex items-center justify-center gap-2";
+        });
+        refreshWhatsAppPreview();
+      }
+
+      document.querySelectorAll(".js-order-type-btn").forEach(btn => {
+        btn.addEventListener("click", () => setOrderType(btn.getAttribute("data-order-type")));
+      });
+
+      // Listeners en tiempo real del cotizador
+      ["w-client-name", "w-style-select", "w-occasion-select", "w-delivery-select", "w-date-input", "w-zone-input", "w-notes-input"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", refreshWhatsAppPreview);
+          el.addEventListener("change", refreshWhatsAppPreview);
+        }
+      });
+
+      // Copiar vista previa y Enviar a WhatsApp
+      document.getElementById("copy-wa-preview-btn").addEventListener("click", () => {
+        copyTextSafe(buildWhatsAppQuoteMessage(), "📋 Cotización copiada al portapapeles");
+      });
+      document.getElementById("widget-send-btn").addEventListener("click", sendQuoteToWhatsApp);
+
+      // Acordeón FAQ
+      document.querySelectorAll(".js-faq-trigger").forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.classList.toggle("open");
+          btn.querySelector("i").classList.toggle("rotate-180");
+        });
+      });
+
+      // Burbuja automática flotante WhatsApp
+      const waBubble = document.getElementById("wa-auto-bubble");
+      const waCloseBtn = document.getElementById("wa-bubble-close-btn");
+      let bubbleTimer = null;
+
+      function showWaBubble() {
+        waBubble.classList.remove("force-hidden");
+        waBubble.classList.add("is-visible");
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => waBubble.classList.remove("is-visible"), 4500);
+      }
+
+      waCloseBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        waBubble.classList.remove("is-visible");
+        waBubble.classList.add("force-hidden");
+        clearTimeout(bubbleTimer);
+      });
+
+      setTimeout(showWaBubble, 2500);
+      setInterval(showWaBubble, 12000);
+
+      // Eventos Modal Administración Florista
+      const adminModal = document.getElementById("florist-admin-modal");
+      document.getElementById("open-florist-admin-btn").addEventListener("click", () => {
+        adminModal.classList.remove("hidden");
+        if (APP.adminUnlocked) {
+          document.getElementById("admin-pin-gate").classList.add("hidden");
+          document.getElementById("admin-panel-body").classList.remove("hidden");
+          renderAdminFlowersList();
+        } else {
+          document.getElementById("admin-pin-input").value = "";
+          document.getElementById("admin-pin-input").focus();
+        }
+      });
+
+      document.getElementById("close-florist-admin-btn").addEventListener("click", () => {
+        adminModal.classList.add("hidden");
+      });
+
+      function unlockAdmin() {
+        const entered = document.getElementById("admin-pin-input").value.trim();
+        if (entered === APP.config.pin) {
+          APP.adminUnlocked = true;
+          document.getElementById("admin-pin-gate").classList.add("hidden");
+          document.getElementById("admin-panel-body").classList.remove("hidden");
+          document.getElementById("admin-cfg-phone").value = APP.config.phone;
+          document.getElementById("admin-cfg-address").value = APP.config.address;
+          document.getElementById("admin-cfg-open").value = APP.config.openTime;
+          document.getElementById("admin-cfg-close").value = APP.config.closeTime;
+          document.getElementById("admin-cfg-pin").value = APP.config.pin;
+          renderAdminFlowersList();
+        } else {
+          showToast("❌ PIN incorrecto");
+        }
+      }
+
+      document.getElementById("admin-pin-submit").addEventListener("click", unlockAdmin);
+      document.getElementById("admin-pin-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") unlockAdmin();
+      });
+
+      document.getElementById("admin-cancel-edit-btn").addEventListener("click", resetAdminFlowerForm);
+
+      document.getElementById("admin-flower-file").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFileToDataUrl(file);
+          document.getElementById("admin-flower-img").value = dataUrl;
+          showToast("📸 Foto cargada y optimizada");
+        } catch (err) {
+          showToast("No se pudo procesar la foto");
+        }
+      });
+
+      document.getElementById("admin-save-flower-btn").addEventListener("click", () => {
+        const editId = document.getElementById("admin-edit-id").value;
+        const name = document.getElementById("admin-flower-name").value.trim();
+        const category = document.getElementById("admin-flower-cat").value;
+        const desc = document.getElementById("admin-flower-desc").value.trim();
+        const img = document.getElementById("admin-flower-img").value.trim() || getFloralFallbackUrl(name);
+        const available = document.getElementById("admin-flower-active").checked;
+
+        if (!name) {
+          showToast("Escribe el nombre de la flor");
+          return;
+        }
+
+        if (editId) {
+          const idx = APP.flowers.findIndex(f => f.id === editId);
+          if (idx !== -1) {
+            APP.flowers[idx] = { ...APP.flowers[idx], name, category, desc, img, available };
+          }
+          showToast(`✅ ${name} actualizada`);
+        } else {
+          APP.flowers.unshift({
+            id: "fl-" + Date.now(),
+            name,
+            category,
+            desc,
+            img,
+            available
+          });
+          showToast(`🌸 ${name} agregada al catálogo`);
+        }
+
+        saveFlowersToStorage();
+        resetAdminFlowerForm();
+        renderAdminFlowersList();
+        renderFlowersCatalog();
+      });
+
+      document.getElementById("admin-save-settings-btn").addEventListener("click", () => {
+        const newPhone = document.getElementById("admin-cfg-phone").value.replace(/\D/g, "").slice(-10);
+        const newAddr = document.getElementById("admin-cfg-address").value.trim();
+        const newOpen = document.getElementById("admin-cfg-open").value;
+        const newClose = document.getElementById("admin-cfg-close").value;
+        const newPin = document.getElementById("admin-cfg-pin").value.trim();
+
+        if (newPhone.length === 10) APP.config.phone = newPhone;
+        if (newAddr) APP.config.address = newAddr;
+        if (newOpen) APP.config.openTime = newOpen;
+        if (newClose) APP.config.closeTime = newClose;
+        if (newPin.length >= 4) APP.config.pin = newPin;
+
+        saveConfigToStorage();
+        syncBusinessInfo();
+        showToast("✅ Ajustes guardados correctamente");
+      });
+    });
+  </script>
+</body>
+</html>
